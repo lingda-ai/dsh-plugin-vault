@@ -182,7 +182,7 @@ test('HTTP：list / verify / diff 可读，非 GET 一律拒绝并提示走 CLI'
   handleRequest(api, { method: 'POST', url: '/dsh-vault/api?list=1' }, postRes)
   const postBody = JSON.parse(postRes.out.body)
   assert.equal(postBody.ok, false)
-  assert.match(postBody.error, /dsh-vault restore/)
+  assert.match(postBody.error, /restore <id>/)
 
   const bogus = fakeRes()
   handleRequest(api, { method: 'GET', url: '/dsh-vault/api?verify=nope' }, bogus)

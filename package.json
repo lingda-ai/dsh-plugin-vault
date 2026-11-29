@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-vault",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "机库：DSH 配置备份与回滚。装插件、改 profile 前拍一份快照，改坏了用一条命令退回上一次能用的状态。只备份配置，绝不备份任何密钥。",
   "keywords": [
     "dsh",

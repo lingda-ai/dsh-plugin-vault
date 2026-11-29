@@ -25,23 +25,40 @@
 - **不做云端同步**：备份只在本机 `~/.dsh/ops/vault/`。要异地容灾，自己 `rsync` 那个目录。
 - **不从网页触发写操作**：见下面「为什么回滚只在终端」。
 
+## 安装
+
+```bash
+# 作为插件装进 profile（重启宿主即生效，不用手改 bundles —— 插件的 cordis.patch.yml 会自动组合）
+dsh plugin add @lingda-ai/dsh-plugin-vault --profile <你的 profile>
+```
+
+只要 CLI、不要面板也行：
+
+```bash
+npx @lingda-ai/dsh-plugin-vault create
+```
+
+想直接用短命令 `dsh-vault`，全局装一份：`npm i -g @lingda-ai/dsh-plugin-vault`。
+
+> 前提：profile 里已有宿主壳（`@deepseek-ai/dsh-base` + `dsh-acp-app` 或 `dsh-web-app`）。空白 profile 先装壳，否则插件没有可挂载的位置。
+
 ## 四道使用动作
 
 ```bash
 # 装插件前拍一张（之后每次装前跑一次就够）
-npx dsh-vault create --note "装 X 之前"
+npx @lingda-ai/dsh-plugin-vault create --note "装 X 之前"
 
 # 出事了：先看有哪些
-npx dsh-vault list
+npx @lingda-ai/dsh-plugin-vault list
 
 # 校验某份是否完整、当前配置有没有被改过
-npx dsh-vault verify 20261129-2230
+npx @lingda-ai/dsh-plugin-vault verify 20261129-2230
 
 # 到底差在哪：已改 / 缺失 / 新增
-npx dsh-vault diff 20261129-2230
+npx @lingda-ai/dsh-plugin-vault diff 20261129-2230
 
 # 退回
-npx dsh-vault restore 20261129-2230
+npx @lingda-ai/dsh-plugin-vault restore 20261129-2230
 ```
 
 `restore` 支持 `--dry-run`（只列出将恢复哪些文件，不动盘），也支持 `--no-pre-backup`（默认关闭：回滚前**自动**把当前状态再备一份，所以点错了还能退回来）。
@@ -82,7 +99,7 @@ npx dsh-vault restore 20261129-2230
 - 需要 Node ≥ 22.6（用了 `node:test` 与 ESM 原生能力）。
 - 零运行时依赖；不发起任何外部网络请求。
 - 读权限：`DSH_HOME`（默认 `~`）下的配置类文件；写权限：`~/.dsh/ops/vault/` 与 `restore` 时的目标配置文件。
-- 仅在用户显式执行 `dsh-vault restore` 时写配置；插件加载本身**从不写任何文件**。
+- 仅在用户显式执行 `dsh-vault restore`（或 `npx @lingda-ai/dsh-plugin-vault restore`） 时写配置；插件加载本身**从不写任何文件**。
 - Web 端只暴露 `GET /dsh-vault/api`（`list` / `verify` / `diff` / `manifest`），列表返回里不含文件内容，只有路径、字节数与哈希。
 
 ## 落盘结构
