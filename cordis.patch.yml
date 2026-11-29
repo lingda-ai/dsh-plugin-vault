@@ -1,0 +1,7 @@
+# @lingda-ai/dsh-plugin-vault —— 机库：备份与回滚
+#
+# 一个 insert 行即可挂载。Host 半提供 /dsh-vault/api 只读查询与 vault_query 工具，
+# 备份/回滚走 dsh-vault CLI；Client 半在右侧栏注册 vault.hangar tab。
+- insert:
+    - id: lingda-vault
+      name: '@lingda-ai/dsh-plugin-vault'

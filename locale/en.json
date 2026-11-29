@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hangar",
+    "description": "Backups and rollback: snapshot your DSH config before installing plugins, return to the last working state with one command. Config only — never credentials."
+  }
+}
