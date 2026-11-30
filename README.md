@@ -1,3 +1,6 @@
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+
 # 机库 · Hangar
 
 > 空港套件第 5 件：装插件、改 profile 前的「照相」，改坏了之后的一键退回。
