@@ -36,8 +36,10 @@
 
 ```bash
 # 作为插件装进 profile（重启宿主即生效，不用手改 bundles —— 插件的 cordis.patch.yml 会自动组合）
-dsh plugin add @lingda-ai/dsh-plugin-vault --profile <你的 profile>
+dsh plugin --profile web add @lingda-ai/dsh-plugin-vault
 ```
+
+插件入口导出 `apply(ctx)`；装好之后在 DSH 的插件中心就能看到它的面板，卸载不影响宿主里其它插件。
 
 只要 CLI、不要面板也行：
 
