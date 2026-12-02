@@ -59,8 +59,11 @@ check('关键字至少 5 个且含 dsh-plugin', Array.isArray(pkg.keywords) && p
 
 // ---- 2. 市场核对要的两个远端 ----
 check('repository 指向 GitHub', /github\.com/.test(JSON.stringify(pkg.repository || {})), JSON.stringify(pkg.repository))
-check('homepage 指向 Gitee', /gitee\.com/.test(String(pkg.homepage || '')), String(pkg.homepage || '—'))
-check('bugs 指向 Gitee', /gitee\.com/.test(JSON.stringify(pkg.bugs || {})), JSON.stringify(pkg.bugs))
+// 市场（dsh-plugin.org）按 npm 的 repository 回源到 GitHub 镜像仓，主页与 issues 也必须落在那儿，
+// 指向合仓子目录或 Gitee 都会让站点的「去仓库」链接断掉。
+const mirror = `lingda-ai/${pkg.name.replace(/^@[a-z0-9-]+\//, '')}`
+check('homepage 指向 GitHub 镜像仓', new RegExp(`^https://github\\.com/${mirror}`).test(String(pkg.homepage || '')), String(pkg.homepage || '—'))
+check('bugs 指向镜像仓 Issues', new RegExp(`^https://github\\.com/${mirror}/issues`).test(String((pkg.bugs || {}).url || '')), String((pkg.bugs || {}).url || '—'))
 
 // ---- 3. 安装可行性 ----
 check('没有安装期脚本（市场明确禁止）', !pkg.scripts || !['preinstall', 'install', 'postinstall'].some((key) => pkg.scripts[key]), JSON.stringify(pkg.scripts || {}))
