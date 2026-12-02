@@ -19,6 +19,22 @@ const fakeReact = {
   useCallback: (fn) => fn,
 }
 
+// 语言判定的最后一级兜底要在"什么都没有"的环境里测：Node 自带 navigator
+function withNoLanguageEnv(fn) {
+  const hadDoc = Object.getOwnPropertyDescriptor(globalThis, 'document')
+  const hadNav = Object.getOwnPropertyDescriptor(globalThis, 'navigator')
+  try {
+    Object.defineProperty(globalThis, 'document', { value: undefined, configurable: true, writable: true })
+    Object.defineProperty(globalThis, 'navigator', { value: undefined, configurable: true, writable: true })
+    return fn()
+  } finally {
+    if (hadDoc) Object.defineProperty(globalThis, 'document', hadDoc)
+    else delete globalThis.document
+    if (hadNav) Object.defineProperty(globalThis, 'navigator', hadNav)
+    else delete globalThis.navigator
+  }
+}
+
 function load() {
   let captured = null
   const win = { __ModuleLoader__: { load: (definition) => { captured = definition } } }
@@ -65,8 +81,9 @@ test('两本字典键一致，且中英标题各自正确', () => {
   assert.deepEqual(Object.keys(__test.DICT.zh).sort(), Object.keys(__test.DICT.en).sort())
   assert.equal(__test.DICT.zh.title, '机库')
   assert.equal(__test.DICT.en.title, 'Hangar')
-  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en')
-  assert.equal(__test.detectLocale({}), 'zh')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'en-US' }) }), 'en', '宿主英文 → 面板英文，不再中英混排')
+  assert.equal(__test.detectLocale({ get: () => ({ getLocale: () => 'zh-CN' }) }), 'zh')
+  assert.equal(withNoLanguageEnv(() => __test.detectLocale({})), 'zh', '全判不出来才兜底中文')
 })
 
 // ── 右栏契约：tab 登记 + 两个座位 ────────────────────────────────────
@@ -124,10 +141,23 @@ test('两个座位都挂上：面板本体与 tab 标题', () => {
   assert.ok(calls.slots.every((seat) => seat.key === '@lingda-ai/dsh-plugin-vault'))
 })
 
-test('英文环境下面板标题跟着切', () => {
+test('英文宿主下标题跟着英文（与宿主 UI 一致，不混排）', () => {
   const { ctx, calls } = fakeCtx('en-US')
   load().factory((name) => (name === 'react' ? fakeReact : null)).apply(ctx)
   assert.equal(calls.register[0].title(), 'Hangar')
+})
+
+test('显式 dsh.locale=en 时标题才切英文', () => {
+  const previous = globalThis.localStorage
+  globalThis.localStorage = { getItem: (key) => (key === 'dsh.locale' ? 'en' : null) }
+  try {
+    const { ctx, calls } = fakeCtx('zh-CN')
+    load().factory((name) => (name === 'react' ? fakeReact : null)).apply(ctx)
+    assert.equal(calls.register[0].title(), 'Hangar')
+  } finally {
+    if (previous === undefined) delete globalThis.localStorage
+    else globalThis.localStorage = previous
+  }
 })
 
 test('没有 sidebarRightTabs 时不抛（tui / acp profile）', () => {

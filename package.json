@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-vault",
-  "version": "0.1.2",
+  "version": "0.1.10",
   "description": "机库：DSH 配置备份与回滚。装插件、改 profile 前拍一份快照，改坏了用一条命令退回上一次能用的状态。只备份配置，绝不备份任何密钥。",
   "keywords": [
     "dsh",
@@ -18,9 +18,9 @@
     "type": "git",
     "url": "git+https://github.com/lingda-ai/dsh-plugin-vault.git"
   },
-  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-vault#readme",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-vault#readme",
   "bugs": {
-    "url": "https://gitee.com/linzhengtong/dsh-plugin-vault/issues"
+    "url": "https://github.com/lingda-ai/dsh-plugin-vault/issues"
   },
   "type": "module",
   "main": "index.js",
@@ -68,7 +68,7 @@
     "catalog": {
       "category": "other",
       "summary": {
-        "en": "Hangar keeps snapshots of your DSH config — profiles, patch layers, settings — so a bad upgrade is one command away from the last working state. Credentials are never copied. Restore always backs up the current state first.",
+        "en": "Hangar snapshots your DSH config — profiles, patch layers, settings — so a bad upgrade is one command from the last working state. Credentials never copied; restore backs up first.",
         "zh": "机库给 DSH 配置拍快照（profile、补丁层、settings），改坏了用一条命令退回上一次能用的状态。凭据永不进备份；回滚前会先把当前状态再备一份。"
       },
       "capabilities": [
