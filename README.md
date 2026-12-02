@@ -1,6 +1,6 @@
 > **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
 > 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
-> **收录授权 / Listing statement**：本项目授权 [DSH Plugin Market](https://dsh-plugin.org/) 收录本仓库并展示其插件信息。
+> **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 > This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
 > 分类 / Category：工具与能力（`tools`）
 
