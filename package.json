@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-vault",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "机库：DSH 配置备份与回滚。装插件、改 profile 前拍一份快照，改坏了用一条命令退回上一次能用的状态。只备份配置，绝不备份任何密钥。",
   "keywords": [
     "dsh",
@@ -68,8 +68,8 @@
     "catalog": {
       "category": "tool",
       "summary": {
-        "en": "Hangar snapshots your DSH config — profiles, patch layers, settings — so a bad upgrade is one command from the last working state. Credentials never copied; restore backs up first.",
-        "zh": "机库给 DSH 配置拍快照（profile、补丁层、settings），改坏了用一条命令退回上一次能用的状态。凭据永不进备份；回滚前会先把当前状态再备一份。"
+        "en": "Config snapshot and rollback (codename Hangar): snapshot ~/.dsh before plugin or profile changes, restore in one command when an upgrade breaks; credentials never copied.",
+        "zh": "配置快照与回滚（代号 Hangar）：装插件、改 profile 前自动给 ~/.dsh 拍快照，改坏了用一条命令回到上一版；密钥不复制。"
       },
       "capabilities": [
         "config-backup",
