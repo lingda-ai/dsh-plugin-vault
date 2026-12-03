@@ -11,7 +11,7 @@ This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this reposi
 > 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-vault)（访问更快，内容与主干同源）
 
 
-> 空港套件第 5 件：装插件、改 profile 前的「照相」，改坏了之后的一键退回。
+> **配置快照与回滚**（代号「机库 / Hangar」）：装插件、改 profile 前自动「照相」，改坏了之后一键退回上一版。
 
 `@lingda-ai/dsh-plugin-vault` 给 `~/.dsh` 里**那些改坏了会让你开不了工、但又不含密钥**的配置拍快照，并在需要时把它写回去。
 
