@@ -1,11 +1,15 @@
-> **本仓是 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit) 的只读镜像**，由合仓在发版前自动同步（自 2026-12-02 起）。
-> 请勿在本仓直接改代码或提 PR，改动会在下次同步被覆盖；Issue 与 PR 请提到合仓。
-> **收录声明 / Listing statement**：本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
-> This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
-> **包名提示**：正确包名带 `@lingda-ai/` 前缀。npm 上同名但无 scope 的包由他人发布，与本项目无关，安装请用 scoped 名。
-> 分类 / Category：工具与能力（`tools`）
-
 # 机库 · Hangar
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this repository and display its plugin information.
+
+分类 / Category：开发与运维（`dev`）
+
+> 安装包：`@lingda-ai/dsh-plugin-vault`
+> 发版归属：本仓是 npm 上 `@lingda-ai/dsh-plugin-vault` 的归属仓库；日常开发与发版在合仓 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit/tree/main/packages/vault) 进行，发版时自动同步到本仓。Issue 与 PR 请提到合仓。
+> 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-vault)（访问更快，内容与主干同源）
+
 
 > 空港套件第 5 件：装插件、改 profile 前的「照相」，改坏了之后的一键退回。
 
