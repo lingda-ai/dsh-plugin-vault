@@ -66,7 +66,7 @@
       ]
     },
     "catalog": {
-      "category": "tool",
+      "category": "tools",
       "summary": {
         "en": "Config snapshot and rollback (codename Hangar): snapshot ~/.dsh before plugin or profile changes, restore in one command when an upgrade breaks; credentials never copied.",
         "zh": "配置快照与回滚（代号 Hangar）：装插件、改 profile 前自动给 ~/.dsh 拍快照，改坏了用一条命令回到上一版；密钥不复制。"
