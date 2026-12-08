@@ -161,6 +161,11 @@ npm run check     # 收录前自检（市场条款逐条断言）
 - **篡改拒回滚**：把备份里的一个文件改掉，`restore` 必须拒绝、且**一个文件都不写**。
 - **回滚可逆**：`restore` 之后，必须能用它自动生成的 pre-backup 再退回去。
 
+## 装不上？进群
+
+- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
+- 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到，不用在群里反复问
+
 ## 许可
 
 Apache-2.0 © LingDaAi
