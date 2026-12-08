@@ -27,6 +27,14 @@ This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this reposi
 
 它解决的问题很具体：你在试一个新插件，改 `profiles/<name>/package.json`、加一层 `cordis.patch.yml`，重启，宿主起不来了。报错是一串你看不懂的 bean 名。这时候你需要的不是"重装一遍"，而是"回到三十秒前"。
 
+## 在 DSH Desktop 里长什么样
+
+![空港套件五个面板的位置](docs/assets/panel-map.png)
+
+> 布局示意：本插件是设置页「机库 · 快照」，每条快照后面挂着一个回滚按钮。真实渲染随版本与窗口宽度调整。
+
+和它常一起装的是：[空港](https://github.com/lingda-ai/dsh-plugin-skyport)、[账本](https://github.com/lingda-ai/dsh-plugin-ledger)。想一次装齐就直接用元包 [空港套件](https://github.com/lingda-ai/dsh-plugin-skyport-kit)。
+
 ## 它备什么
 
 | 会备份 | 说明 |
