@@ -16,6 +16,7 @@
  */
 import { join } from 'node:path'
 import { createVault } from './lib/vault.js'
+import { rejectUntrusted } from './lib/admission.js'
 import { dshHomeOf, DEFAULT_INCLUDE } from './lib/scope.js'
 import { createApi, handleRequest, API_PREFIX } from './lib/route.js'
 import { createVaultTool } from './lib/tool.js'
@@ -28,6 +29,7 @@ export const inject = []
 const SERVICE_KEY = 'vault'
 
 export function apply(ctx, config = {}) {
+  let connection = null
   const home = config.home ?? dshHomeOf()
   const vaultDir = config.vaultDir ?? join(home, 'ops', 'vault')
 
@@ -36,7 +38,10 @@ export function apply(ctx, config = {}) {
   const route = {
     kind: 'prefix',
     path: API_PREFIX,
-    handler: (req, res) => handleRequest(api, req, res),
+    handler: (req, res) => {
+      if (rejectUntrusted(req, res, connection)) return
+      return handleRequest(api, req, res)
+    },
   }
 
   const mount = (services, callback) => {
@@ -51,8 +56,9 @@ export function apply(ctx, config = {}) {
     }
   }
 
-  mount(['webServer'], (inner) => {
+  mount(['webServer', 'connection?'], (inner) => {
     const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
+    connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
     if (!webServer || typeof webServer.register !== 'function') return
     if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
     else webServer.register(route)
