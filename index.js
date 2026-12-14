@@ -44,29 +44,33 @@ export function apply(ctx, config = {}) {
     },
   }
 
-  const mount = (services, callback) => {
-    if (typeof ctx.inject === 'function') {
-      ctx.inject(services, callback)
-      return
-    }
+  // 0.3 的运行时 ctx.inject([...], cb) 只对调用时已存在的服务生效，晚到的
+  // webServer / tools 不会触发回调。改为监听服务注册事件，按名称晚绑定。
+  const watch = (serviceName, handler) => {
+    let last = null
     try {
-      callback(ctx)
-    } catch {
-      /* 老宿主没有 inject：能力降级，不阻断加载 */
+      const current = typeof ctx.get === 'function' ? ctx.get(serviceName) : null
+      if (current) { last = current; handler(current) }
+    } catch {}
+    if (typeof ctx.on === 'function') {
+      const off = ctx.on('internal/service', (changed, value) => {
+        if (changed !== serviceName || !value || value === last) return
+        last = value
+        handler(value)
+      })
+      if (typeof ctx.effect === 'function') ctx.effect(() => off)
     }
   }
 
-  mount(['webServer', 'connection?'], (inner) => {
-    const webServer = inner.webServer ?? (typeof inner.get === 'function' ? inner.get('webServer') : null)
-    connection = inner.connection ?? (typeof inner.get === 'function' ? inner.get('connection') : null)
+  watch('connection', (value) => { connection = value })
+  watch('webServer', (webServer) => {
     if (!webServer || typeof webServer.register !== 'function') return
-    if (typeof inner.effect === 'function') inner.effect(() => webServer.register(route))
-    else webServer.register(route)
+    const dispose = webServer.register(route)
+    if (typeof ctx.effect === 'function') ctx.effect(() => () => { try { dispose?.() } catch {} })
   })
-
-  mount(['tools'], (inner) => {
-    if (inner.tools && typeof inner.tools.register === 'function') {
-      inner.tools.register(createVaultTool({ vault }))
+  watch('tools', (registry) => {
+    if (registry && typeof registry.register === 'function') {
+      registry.register(createVaultTool({ vault }))
     }
   })
 
