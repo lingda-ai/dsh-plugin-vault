@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-vault",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "机库：DSH 配置备份与回滚。装插件、改 profile 前拍一份快照，改坏了用一条命令退回上一次能用的状态。只备份配置，绝不备份任何密钥。",
   "keywords": [
     "dsh",
@@ -48,7 +48,7 @@
   ],
   "engines": {
     "node": ">=22.6",
-    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -81,10 +81,11 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.5 <0.4.0-0",
+      "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-0 <0.4.0-0",
       "dshReleases": {
         "0.2.2-rc.5": "compatible",
-        "0.3.0-rc.1": "compatible"
+        "0.3.0-rc.1": "compatible",
+        "0.3.0-rc.2": "compatible"
       }
     }
   },
